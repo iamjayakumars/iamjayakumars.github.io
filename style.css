@@ -7,39 +7,39 @@
 /* --- Design Tokens --- */
 :root {
   /* Backgrounds */
-  --bg-deep: #060a14;
-  --bg-primary: #080c18;
-  --bg-secondary: #0d1224;
-  --bg-card: #111833;
-  --bg-card-hover: #162040;
-  --bg-surface: #1a2444;
+  --bg-deep: #07090f;
+  --bg-primary: #0a0d16;
+  --bg-secondary: #101524;
+  --bg-card: #13192b;
+  --bg-card-hover: #182038;
+  --bg-surface: #1d2742;
 
   /* Accents */
-  --accent: #00e5bf;
-  --accent-dim: #00b89a;
-  --accent-glow: rgba(0, 229, 191, 0.12);
-  --accent-glow-strong: rgba(0, 229, 191, 0.25);
-  --gold: #f5c542;
-  --gold-dim: #d4a832;
+  --accent: #2dd4bf;
+  --accent-dim: #14b8a6;
+  --accent-glow: rgba(45, 212, 191, 0.1);
+  --accent-glow-strong: rgba(45, 212, 191, 0.22);
+  --gold: #e6be6a;
+  --gold-dim: #c99e44;
   --indigo: #818cf8;
-  --rose: #fb7185;
+  --rose: #f472b6;
 
   /* Text */
-  --text-bright: #f1f5fb;
-  --text-primary: #d5dce8;
-  --text-secondary: #8a95ab;
-  --text-muted: #525e74;
+  --text-bright: #f8fafc;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
 
   /* Borders & Effects */
-  --border: #1a2541;
-  --border-light: #243054;
-  --glow-sm: 0 0 15px rgba(0, 229, 191, 0.08);
-  --glow-md: 0 0 30px rgba(0, 229, 191, 0.12);
-  --glow-lg: 0 4px 60px rgba(0, 229, 191, 0.15);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --glow-sm: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --glow-md: 0 12px 36px rgba(0, 0, 0, 0.35);
+  --glow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
 
   /* Spacing */
-  --section-pad: clamp(4rem, 8vw, 7rem);
-  --container-max: 1280px;
+  --section-pad: clamp(4.5rem, 8.5vw, 7.5rem);
+  --container-max: 1240px;
 
   /* Transitions */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -595,24 +595,19 @@ h1, h2, h3, h4 {
 .hero-photo-wrapper::before {
   content: '';
   position: absolute;
-  inset: -3px;
+  inset: -4px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--accent), var(--indigo), var(--gold), var(--accent));
-  animation: rotate-border 8s linear infinite;
-  opacity: 0.5;
-}
-
-@keyframes rotate-border {
-  to { transform: rotate(360deg); }
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.55), rgba(230, 190, 106, 0.35), rgba(129, 140, 248, 0.35));
+  opacity: 0.75;
 }
 
 .hero-photo-wrapper::after {
   content: '';
   position: absolute;
-  inset: -20px;
+  inset: -18px;
   border-radius: 50%;
-  border: 1px dashed var(--border-light);
-  animation: rotate-border 30s linear infinite reverse;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
 }
 
 .hero-photo {
@@ -622,7 +617,8 @@ h1, h2, h3, h4 {
   object-fit: cover;
   position: relative;
   z-index: 1;
-  border: 3px solid var(--bg-deep);
+  border: 4px solid var(--bg-deep);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 /* Hero Stats */
@@ -2146,4 +2142,53 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+
+/* ============================================================
+   ELEGANT EDITORIAL REFINEMENTS
+   ============================================================ */
+.hero-tag {
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.07);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  padding: 0.35rem 0.9rem;
+}
+
+.hero-name {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.btn {
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.tag,
+.badge {
+  border-radius: 999px;
+}
+
+.portfolio-nav {
+  background: rgba(10, 13, 22, 0.78);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.portfolio-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-nav-btn {
+  position: relative;
+  flex: none;
+  border-radius: 999px;
+}
+
+.portfolio-nav-btn.active {
+  border-bottom: 2px solid var(--accent);
 }
