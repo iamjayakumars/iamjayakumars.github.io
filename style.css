@@ -1941,6 +1941,62 @@ section,
   z-index: 1;
 }
 
+/* 3D Extruded Typography & Spatial Text */
+body.crazy-3d .hero .container,
+body.crazy-3d section .container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+body.crazy-3d .hero-name {
+  text-shadow:
+    0 1px 0 rgba(0, 184, 154, 0.55),
+    0 2px 0 rgba(0, 140, 120, 0.5),
+    0 3px 0 rgba(16, 40, 80, 0.65),
+    0 4px 0 rgba(10, 24, 52, 0.7),
+    0 5px 0 rgba(6, 12, 28, 0.8),
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(0, 229, 191, 0.22);
+  transform: translateZ(34px);
+}
+
+body.crazy-3d .section-title {
+  text-shadow:
+    0 1px 0 rgba(0, 229, 191, 0.35),
+    0 2px 0 rgba(18, 36, 72, 0.65),
+    0 3px 0 rgba(10, 20, 44, 0.75),
+    0 4px 0 rgba(6, 10, 20, 0.85),
+    0 12px 26px rgba(0, 0, 0, 0.55);
+  transform: translateZ(26px);
+}
+
+body.crazy-3d .stat-number {
+  text-shadow:
+    0 1px 0 rgba(0, 229, 191, 0.4),
+    0 2px 0 rgba(14, 28, 56, 0.7),
+    0 3px 0 rgba(6, 10, 20, 0.85),
+    0 10px 22px rgba(0, 229, 191, 0.22);
+}
+
+body.crazy-3d .hero-desc,
+body.crazy-3d .hero-titles,
+body.crazy-3d .section-subtitle,
+body.crazy-3d .about-text p,
+body.crazy-3d .timeline-item,
+body.crazy-3d .hero-tag {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+body.crazy-3d .reveal {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 48px, -110px) rotateX(12deg);
+}
+
+body.crazy-3d .reveal.visible {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
 /* 3D Hero Stage & Holographic Portrait */
 .hero-visual {
   perspective: 1100px;
@@ -1952,8 +2008,13 @@ section,
 }
 
 .hero-photo-wrapper .hero-photo {
-  transform: translateZ(28px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 229, 191, 0.14);
+  transform: translateZ(36px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 48px rgba(0, 229, 191, 0.2);
+}
+
+body.crazy-3d .hero-content.card-3d .hero-cta,
+body.crazy-3d .hero-content.card-3d .hero-tag {
+  transform: translateZ(24px);
 }
 
 /* 3D Perspective Cards */
@@ -2029,10 +2090,11 @@ section,
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.scene3d-btn:hover {
+.scene3d-btn:hover,
+.scene3d-btn.is-active {
   color: var(--accent);
-  background: rgba(0, 229, 191, 0.08);
-  border-color: rgba(0, 229, 191, 0.28);
+  background: rgba(0, 229, 191, 0.1);
+  border-color: rgba(0, 229, 191, 0.34);
 }
 
 .scene3d-btn:focus-visible {
