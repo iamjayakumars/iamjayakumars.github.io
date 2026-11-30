@@ -1918,3 +1918,165 @@ h1, h2, h3, h4 {
     justify-content: center;
   }
 }
+
+
+/* ============================================================
+   3D WEBGL SCENE, PERSPECTIVE DEPTH & HUD CONTROLS
+   ============================================================ */
+#scene3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 100vh;
+}
+
+section,
+.section-divider,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3D Hero Stage & Holographic Portrait */
+.hero-visual {
+  perspective: 1100px;
+}
+
+.hero-photo-wrapper {
+  transform-style: preserve-3d;
+  transition: transform 0.22s var(--ease-out-expo);
+}
+
+.hero-photo-wrapper .hero-photo {
+  transform: translateZ(28px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 229, 191, 0.14);
+}
+
+/* 3D Perspective Cards */
+.card-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.card-3d:not(.hero-photo-wrapper)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--gx) var(--gy),
+    rgba(0, 229, 191, 0.12),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.card-3d:not(.hero-photo-wrapper):hover::after {
+  opacity: 1;
+}
+
+.expertise-card.card-3d .expertise-icon,
+.portfolio-card.card-3d h3,
+.article-card.card-3d h3,
+.os-card.card-3d h3,
+.stat-item.card-3d .stat-number {
+  transform: translateZ(18px);
+}
+
+/* 3D Scene Controls HUD */
+.scene3d-hud {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 1.75rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background: rgba(13, 18, 36, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), var(--glow-sm);
+}
+
+.scene3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.scene3d-btn:hover {
+  color: var(--accent);
+  background: rgba(0, 229, 191, 0.08);
+  border-color: rgba(0, 229, 191, 0.28);
+}
+
+.scene3d-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scene3d-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .scene3d-hud {
+    bottom: 1.25rem;
+    left: 1.25rem;
+  }
+
+  .scene3d-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.68rem;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg::before,
+  .hero-bg::after,
+  .hero-photo-wrapper::before,
+  .hero-photo-wrapper::after,
+  .preloader-logo {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-3d {
+    transform: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+}
