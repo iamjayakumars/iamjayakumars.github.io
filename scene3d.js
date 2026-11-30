@@ -34,36 +34,36 @@ const TEXT_TOKENS = [
 ];
 
 /**
- * Create a crisp high-DPI 3D holographic text plane.
+ * Create a crisp lightweight 3D holographic text plane.
  */
 function create3DTextPlane(label, hexColor) {
   const canvas = document.createElement('canvas');
-  canvas.width = 640;
-  canvas.height = 128;
+  canvas.width = 512;
+  canvas.height = 96;
   const ctx = canvas.getContext('2d');
 
   // Glassmorphic cyber backing
-  ctx.fillStyle = 'rgba(8, 12, 24, 0.72)';
+  ctx.fillStyle = 'rgba(8, 12, 24, 0.74)';
   ctx.strokeStyle = hexColor;
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.roundRect(8, 12, canvas.width - 16, canvas.height - 24, 18);
+  ctx.roundRect(6, 10, canvas.width - 12, canvas.height - 20, 14);
   ctx.fill();
   ctx.stroke();
 
   // Subtle 3D extruded shadow + crisp foreground text
-  ctx.font = '600 30px "IBM Plex Mono", monospace';
+  ctx.font = '600 24px "IBM Plex Mono", monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = 'rgba(0, 229, 191, 0.28)';
-  ctx.fillText(label, canvas.width / 2 + 3, canvas.height / 2 + 4);
+  ctx.fillText(label, canvas.width / 2 + 2.5, canvas.height / 2 + 3);
   ctx.fillStyle = hexColor;
   ctx.fillText(label, canvas.width / 2, canvas.height / 2);
 
   const texture = new THREE.CanvasTexture(canvas);
-  texture.anisotropy = 4;
+  texture.anisotropy = 2;
 
-  const geo = new THREE.PlaneGeometry(3.1, 0.62);
+  const geo = new THREE.PlaneGeometry(3.0, 0.56);
   const mat = new THREE.MeshBasicMaterial({
     map: texture,
     transparent: true,
@@ -75,7 +75,8 @@ function create3DTextPlane(label, hexColor) {
 }
 
 /**
- * Create a 3D floating holographic portrait medallion from Profile-Photo.webp.
+ * Create a detailed, lightweight 3D holographic portrait medallion from Profile-Photo.webp.
+ * Uses InstancedMesh for perimeter dial ticks to keep draw calls minimal.
  */
 function build3DHologramPhoto() {
   const group = new THREE.Group();
@@ -84,37 +85,95 @@ function build3DHologramPhoto() {
 
   loader.load(photoUrl, (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
-    const discGeo = new THREE.CircleGeometry(1.15, 48);
-    const discMat = new THREE.MeshBasicMaterial({
+    const discGeo = new THREE.CircleGeometry(1.2, 64);
+    const frontMat = new THREE.MeshBasicMaterial({
       map: tex,
-      side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.96,
     });
-    const disc = new THREE.Mesh(discGeo, discMat);
-    group.add(disc);
+    const frontDisc = new THREE.Mesh(discGeo, frontMat);
+    frontDisc.position.z = 0.04;
+    group.add(frontDisc);
+
+    // Back holographic plate so rotating 180deg still shows a crisp mirrored portrait
+    const backDisc = new THREE.Mesh(discGeo, frontMat);
+    backDisc.position.z = -0.04;
+    backDisc.rotation.y = Math.PI;
+    group.add(backDisc);
   });
 
-  // 3D Octagonal holographic frame + orbital gyro rings
-  const frameGeo = new THREE.TorusGeometry(1.28, 0.03, 12, 48);
-  const frameMat = new THREE.MeshBasicMaterial({
+  // Metallic beveled outer bezel
+  const bezelGeo = new THREE.TorusGeometry(1.26, 0.048, 16, 64);
+  const bezelMat = new THREE.MeshStandardMaterial({
+    color: 0x0f2544,
+    emissive: 0x005c4b,
+    emissiveIntensity: 0.55,
+    metalness: 0.82,
+    roughness: 0.2,
+  });
+  group.add(new THREE.Mesh(bezelGeo, bezelMat));
+
+  // Inner glowing holographic rim
+  const rimGeo = new THREE.TorusGeometry(1.19, 0.014, 10, 64);
+  const rimMat = new THREE.MeshBasicMaterial({
+    color: COLORS.accent,
+    transparent: true,
+    opacity: 0.85,
+  });
+  group.add(new THREE.Mesh(rimGeo, rimMat));
+
+  // Instanced 24-tick precision 3D dial around the portrait (single draw call)
+  const tickCount = 24;
+  const tickGeo = new THREE.BoxGeometry(0.025, 0.09, 0.04);
+  const tickMat = new THREE.MeshBasicMaterial({
     color: COLORS.accent,
     transparent: true,
     opacity: 0.75,
   });
-  group.add(new THREE.Mesh(frameGeo, frameMat));
+  const ticks = new THREE.InstancedMesh(tickGeo, tickMat, tickCount);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < tickCount; i++) {
+    const a = (i / tickCount) * Math.PI * 2;
+    const r = 1.38;
+    dummy.position.set(Math.cos(a) * r, Math.sin(a) * r, 0);
+    dummy.rotation.set(0, 0, a - Math.PI / 2);
+    dummy.scale.setScalar(i % 6 === 0 ? 1.45 : 0.85);
+    dummy.updateMatrix();
+    ticks.setMatrixAt(i, dummy.matrix);
+  }
+  ticks.instanceMatrix.needsUpdate = true;
+  group.add(ticks);
 
-  const gyroGeo = new THREE.TorusGeometry(1.55, 0.02, 10, 64);
-  const gyroMat = new THREE.MeshBasicMaterial({
-    color: COLORS.gold,
-    transparent: true,
-    opacity: 0.55,
-  });
-  const gyro = new THREE.Mesh(gyroGeo, gyroMat);
-  gyro.rotation.set(0.9, 0.4, 0);
-  group.add(gyro);
+  // Dual counter-rotating 3D gyroscope rings with beacon nodes
+  const gyro1 = new THREE.Mesh(
+    new THREE.TorusGeometry(1.56, 0.018, 10, 64),
+    new THREE.MeshBasicMaterial({ color: COLORS.gold, transparent: true, opacity: 0.58 })
+  );
+  gyro1.rotation.set(0.92, 0.35, 0);
+  const node1 = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.09, 0),
+    new THREE.MeshBasicMaterial({ color: COLORS.gold })
+  );
+  node1.position.set(1.56, 0, 0);
+  gyro1.add(node1);
+  group.add(gyro1);
 
-  group.userData.gyro = gyro;
+  const gyro2 = new THREE.Mesh(
+    new THREE.TorusGeometry(1.74, 0.015, 10, 64),
+    new THREE.MeshBasicMaterial({ color: COLORS.indigo, transparent: true, opacity: 0.48 })
+  );
+  gyro2.rotation.set(-0.78, 0.65, 0.2);
+  const node2 = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.08, 0),
+    new THREE.MeshBasicMaterial({ color: COLORS.indigo })
+  );
+  node2.position.set(-1.74, 0, 0);
+  gyro2.add(node2);
+  group.add(gyro2);
+
+  group.userData.gyro1 = gyro1;
+  group.userData.gyro2 = gyro2;
+  group.userData.ticks = ticks;
   return group;
 }
 
@@ -180,8 +239,14 @@ function build3DTextVortex() {
     cage.rotation.y = -t * 0.18 * speed;
     cage.rotation.x = Math.sin(t * 0.3) * 0.2;
     photo3D.rotation.y = Math.sin(t * 0.45) * 0.35;
-    if (photo3D.userData.gyro) {
-      photo3D.userData.gyro.rotation.z = t * 0.5 * speed;
+    if (photo3D.userData.gyro1) {
+      photo3D.userData.gyro1.rotation.z = t * 0.5 * speed;
+    }
+    if (photo3D.userData.gyro2) {
+      photo3D.userData.gyro2.rotation.z = -t * 0.36 * speed;
+    }
+    if (photo3D.userData.ticks) {
+      photo3D.userData.ticks.rotation.z = -t * 0.12 * speed;
     }
     planes.forEach((p) => {
       p.mesh.position.y = p.baseY + Math.sin(t * 1.1 + p.phase) * (crazy ? 0.25 : 0.08);
@@ -436,7 +501,7 @@ function initScene3D() {
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
 
   const scene = new THREE.Scene();
@@ -480,7 +545,8 @@ function initScene3D() {
     stageGroup.add(group);
   });
 
-  const particleField = buildParticleField(720);
+  const particleCount = window.innerWidth < 768 ? 240 : 480;
+  const particleField = buildParticleField(particleCount);
   scene.add(particleField);
 
   let modeIndex = 0;
@@ -574,7 +640,7 @@ function initScene3D() {
     const h = window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(w, h, false);
     renderFrame(performance.now() * 0.001, true);
   });
