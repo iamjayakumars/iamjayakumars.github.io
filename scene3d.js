@@ -80,8 +80,9 @@ function create3DTextPlane(label, hexColor) {
 function build3DHologramPhoto() {
   const group = new THREE.Group();
   const loader = new THREE.TextureLoader();
+  const photoUrl = new URL('Profile-Photo.webp', import.meta.url).href;
 
-  loader.load('Profile-Photo.webp', (tex) => {
+  loader.load(photoUrl, (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
     const discGeo = new THREE.CircleGeometry(1.15, 48);
     const discMat = new THREE.MeshBasicMaterial({
@@ -679,6 +680,11 @@ function initCard3DTilt() {
     '.expertise-card',
     '.portfolio-card',
     '.article-card',
+    '.listing-card',
+    '.article-header h1',
+    '.article-body h2',
+    '.article-body blockquote',
+    '.article-nav-btn',
     '.os-card',
     '.stat-item',
     '.testimonial-card',
@@ -729,6 +735,14 @@ function initCard3DTilt() {
       ticker.querySelectorAll('.testimonial-card').forEach(bindCard);
     });
     obs.observe(ticker, { childList: true });
+  }
+
+  const listingGrid = document.querySelector('.listing-grid');
+  if (listingGrid && 'MutationObserver' in window) {
+    const obs = new MutationObserver(() => {
+      listingGrid.querySelectorAll('.listing-card').forEach(bindCard);
+    });
+    obs.observe(listingGrid, { childList: true });
   }
 }
 
