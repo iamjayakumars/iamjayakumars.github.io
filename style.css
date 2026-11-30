@@ -1921,208 +1921,57 @@ h1, h2, h3, h4 {
 
 
 /* ============================================================
-   3D WEBGL SCENE, PERSPECTIVE DEPTH & HUD CONTROLS
+   MODERN EDITORIAL & GLASSMORPHIC POLISH
    ============================================================ */
-#scene3d {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 100vh;
+.nav.scrolled {
+  background: rgba(8, 12, 24, 0.78);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-section,
-.section-divider,
-.footer,
-.articles-listing,
-.article-container {
-  position: relative;
-  z-index: 1;
+/* Native CSS Scroll-Driven Progress Bar when supported */
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress-scale {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .scroll-progress {
+    width: 100% !important;
+    transform-origin: left center;
+    animation: scroll-progress-scale linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
-/* 3D Extruded Typography & Spatial Text */
-body.crazy-3d .hero .container,
-body.crazy-3d section .container {
-  perspective: 1200px;
-  transform-style: preserve-3d;
+/* Modern Bento Surface & Subtle Top Highlight */
+.expertise-card,
+.portfolio-card,
+.article-card,
+.os-card,
+.stat-item,
+.listing-card {
+  background: linear-gradient(155deg, rgba(22, 32, 64, 0.72), rgba(13, 18, 36, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-body.crazy-3d .hero-name {
-  text-shadow:
-    0 1px 0 rgba(0, 184, 154, 0.55),
-    0 2px 0 rgba(0, 140, 120, 0.5),
-    0 3px 0 rgba(16, 40, 80, 0.65),
-    0 4px 0 rgba(10, 24, 52, 0.7),
-    0 5px 0 rgba(6, 12, 28, 0.8),
-    0 14px 32px rgba(0, 0, 0, 0.65),
-    0 0 42px rgba(0, 229, 191, 0.22);
-  transform: translateZ(34px);
+.expertise-card:hover,
+.portfolio-card:hover,
+.article-card:hover,
+.os-card:hover,
+.listing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 229, 191, 0.32);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38), 0 0 28px rgba(0, 229, 191, 0.08);
 }
 
-body.crazy-3d .section-title,
-body.crazy-3d .article-header h1,
-body.crazy-3d .listing-header h1 {
-  text-shadow:
-    0 1px 0 rgba(0, 229, 191, 0.35),
-    0 2px 0 rgba(18, 36, 72, 0.65),
-    0 3px 0 rgba(10, 20, 44, 0.75),
-    0 4px 0 rgba(6, 10, 20, 0.85),
-    0 12px 26px rgba(0, 0, 0, 0.55);
-  transform: translateZ(26px);
-}
-
-body.crazy-3d .stat-number {
-  text-shadow:
-    0 1px 0 rgba(0, 229, 191, 0.4),
-    0 2px 0 rgba(14, 28, 56, 0.7),
-    0 3px 0 rgba(6, 10, 20, 0.85),
-    0 10px 22px rgba(0, 229, 191, 0.22);
-}
-
-body.crazy-3d .hero-desc,
-body.crazy-3d .hero-titles,
-body.crazy-3d .section-subtitle,
-body.crazy-3d .about-text p,
-body.crazy-3d .timeline-item,
-body.crazy-3d .hero-tag {
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-}
-
-body.crazy-3d .reveal {
-  opacity: 0;
-  transform: perspective(1000px) translate3d(0, 48px, -110px) rotateX(12deg);
-}
-
-body.crazy-3d .reveal.visible {
-  opacity: 1;
-  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
-}
-
-/* 3D Hero Stage & Holographic Portrait */
-.hero-visual {
-  perspective: 1100px;
-}
-
-.hero-photo-wrapper {
-  transform-style: preserve-3d;
-  transition: transform 0.22s var(--ease-out-expo);
-}
-
-.hero-photo-wrapper .hero-photo {
-  transform: translateZ(36px);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 48px rgba(0, 229, 191, 0.2);
-}
-
-body.crazy-3d .hero-content.card-3d .hero-cta,
-body.crazy-3d .hero-content.card-3d .hero-tag {
-  transform: translateZ(24px);
-}
-
-/* 3D Perspective Cards */
-.card-3d {
-  --rx: 0deg;
-  --ry: 0deg;
-  --gx: 50%;
-  --gy: 50%;
-  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-  transform-style: preserve-3d;
-  transition: transform 0.28s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.3s ease;
-  will-change: transform;
-}
-
-.card-3d:not(.hero-photo-wrapper)::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    260px circle at var(--gx) var(--gy),
-    rgba(0, 229, 191, 0.12),
-    transparent 65%
-  );
-  transition: opacity 0.25s ease;
-}
-
-.card-3d:not(.hero-photo-wrapper):hover::after {
-  opacity: 1;
-}
-
-.expertise-card.card-3d .expertise-icon,
-.portfolio-card.card-3d h3,
-.article-card.card-3d h3,
-.os-card.card-3d h3,
-.stat-item.card-3d .stat-number {
-  transform: translateZ(18px);
-}
-
-/* 3D Scene Controls HUD */
-.scene3d-hud {
-  position: fixed;
-  bottom: 1.75rem;
-  left: 1.75rem;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem;
-  background: rgba(13, 18, 36, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-light);
-  border-radius: 999px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), var(--glow-sm);
-}
-
-.scene3d-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-primary);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.scene3d-btn:hover,
-.scene3d-btn.is-active {
-  color: var(--accent);
-  background: rgba(0, 229, 191, 0.1);
-  border-color: rgba(0, 229, 191, 0.34);
-}
-
-.scene3d-btn:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.scene3d-btn svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-  flex-shrink: 0;
-}
-
-@media (max-width: 768px) {
-  .scene3d-hud {
-    bottom: 1.25rem;
-    left: 1.25rem;
-  }
-
-  .scene3d-btn {
-    padding: 0.4rem 0.65rem;
-    font-size: 0.68rem;
-  }
+  outline-offset: 3px;
 }
 
 /* Respect Reduced Motion Preferences */
@@ -2141,8 +1990,19 @@ body.crazy-3d .hero-content.card-3d .hero-tag {
     transition: none;
   }
 
-  .card-3d {
+  .expertise-card,
+  .portfolio-card,
+  .article-card,
+  .os-card,
+  .listing-card {
+    transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .expertise-card:hover,
+  .portfolio-card:hover,
+  .article-card:hover,
+  .os-card:hover,
+  .listing-card:hover {
     transform: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 }
