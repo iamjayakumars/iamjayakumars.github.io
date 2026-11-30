@@ -48,7 +48,7 @@
   <!-- ===================== NAVIGATION ===================== -->
   <nav class="nav" id="nav">
     <div class="container">
-      <a href="#hero" class="nav-logo"><img src="logo/transparent.png" alt="Jayakumar Sadhasivam" class="nav-logo-img" />Jayakumar<span>.</span></a>
+      <a href="#hero" class="nav-logo"><img src="logo/transparent.png" alt="Jayakumar Sadhasivam" class="nav-logo-img" width="36" height="36" />Jayakumar<span>.</span></a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#expertise">Expertise</a></li>
@@ -101,7 +101,7 @@
         <div class="hero-photo-wrapper">
           <picture>
             <source srcset="Profile-Photo.webp" type="image/webp" />
-            <img src="Profile-Photo.jpeg" alt="Jayakumar Sadhasivam" class="hero-photo" />
+            <img src="Profile-Photo.jpeg" alt="Jayakumar Sadhasivam" class="hero-photo" width="340" height="340" fetchpriority="high" />
           </picture>
         </div>
       </div>
@@ -586,6 +586,21 @@
       <p>&copy; 2026 Jayakumar Sadhasivam &middot; Built with <span class="heart">&hearts;</span> for the open web</p>
     </div>
   </footer>
+
+  <!-- Portfolio Preview Dialog -->
+  <dialog id="portfolioDialog" class="modern-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="modern-dialog-inner">
+      <div class="modern-dialog-header">
+        <span class="modern-dialog-badge" id="dialogBadge">Portfolio</span>
+        <form method="dialog">
+          <button type="submit" class="modern-dialog-close" id="dialogCloseBtn" aria-label="Close preview">&times;</button>
+        </form>
+      </div>
+      <h3 id="dialogTitle" class="modern-dialog-title"></h3>
+      <p id="dialogBody" class="modern-dialog-body"></p>
+      <div id="dialogTags" class="modern-dialog-tags"></div>
+    </div>
+  </dialog>
 
   <!-- Back to Top -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">

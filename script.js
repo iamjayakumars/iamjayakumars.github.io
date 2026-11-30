@@ -8,8 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
      1. SCROLL PROGRESS BAR
      ---------------------------------------------------------- */
   const scrollProgress = document.getElementById('scrollProgress');
+  const hasNativeScrollTimeline = window.CSS?.supports?.('animation-timeline', 'scroll()');
 
   function updateScrollProgress() {
+    if (hasNativeScrollTimeline || !scrollProgress) return;
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
@@ -507,31 +509,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let scrollY = 0;
     let isPaused = false;
+    let isOffscreen = false;
     let lastTime = null;
+    let tickerRafId = null;
     const SPEED = 100; // px per second — increase this number for faster scroll
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function getHalf() {
       return ticker.scrollHeight / 2;
     }
 
+    function canRunTicker() {
+      return !isPaused && !isOffscreen && !document.hidden && !reducedMotion.matches;
+    }
+
     function rafLoop(timestamp) {
-      if (!isPaused && lastTime !== null) {
+      if (!canRunTicker()) {
+        tickerRafId = null;
+        lastTime = null;
+        return;
+      }
+      if (lastTime !== null) {
         const delta = (timestamp - lastTime) / 1000;
         scrollY += SPEED * delta;
         const half = getHalf();
         if (half > 0 && scrollY >= half) scrollY -= half;
         ticker.style.transform = `translateY(${-scrollY}px)`;
       }
-      lastTime = isPaused ? null : timestamp;
-      requestAnimationFrame(rafLoop);
+      lastTime = timestamp;
+      tickerRafId = requestAnimationFrame(rafLoop);
     }
-    requestAnimationFrame(rafLoop);
+
+    function syncTickerLoop() {
+      if (canRunTicker() && tickerRafId === null) {
+        lastTime = null;
+        tickerRafId = requestAnimationFrame(rafLoop);
+      }
+    }
+
+    syncTickerLoop();
 
     // Pause on hover
     const tickerWrap = ticker.closest('.testimonial-ticker-wrap');
     if (tickerWrap) {
       tickerWrap.addEventListener('mouseenter', () => { isPaused = true; });
-      tickerWrap.addEventListener('mouseleave', () => { isPaused = false; });
+      tickerWrap.addEventListener('mouseleave', () => { isPaused = false; syncTickerLoop(); });
+    }
+
+    // Pause when testimonials section is off-screen or tab is hidden
+    const testimonialsSection = document.getElementById('testimonials');
+    document.addEventListener('visibilitychange', syncTickerLoop);
+    reducedMotion.addEventListener('change', syncTickerLoop);
+    if (testimonialsSection) {
+      if ('contentVisibility' in document.documentElement.style) {
+        testimonialsSection.addEventListener('contentvisibilityautostatechange', (e) => {
+          isOffscreen = Boolean(e.skipped);
+          syncTickerLoop();
+        });
+      } else if ('IntersectionObserver' in window) {
+        const visObs = new IntersectionObserver((entries) => {
+          isOffscreen = !entries[0].isIntersecting;
+          syncTickerLoop();
+        });
+        visObs.observe(testimonialsSection);
+      }
     }
 
     // Arrow controls — jump one card up or down, keep looping
@@ -563,26 +604,110 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ----------------------------------------------------------
-     15. PRELOADER — splash screen with progress bar
+     15. PRELOADER — fast non-blocking dismiss
      ---------------------------------------------------------- */
   const preloader = document.getElementById('preloader');
   if (preloader) {
     const bar = preloader.querySelector('.preloader-bar');
-    let progress = 0;
-    const step = () => {
-      progress += Math.random() * 12 + 4;
-      if (progress > 90) progress = 90;
-      if (bar) bar.style.width = progress + '%';
-    };
-    const ticker2 = setInterval(step, 120);
+    if (bar) bar.style.width = '100%';
+    requestAnimationFrame(() => {
+      preloader.style.opacity = '0';
+      setTimeout(() => preloader.remove(), 350);
+    });
+  }
 
-    window.addEventListener('load', () => {
-      clearInterval(ticker2);
-      if (bar) bar.style.width = '100%';
-      setTimeout(() => {
-        preloader.style.opacity = '0';
-        setTimeout(() => preloader.remove(), 600);
-      }, 400);
+  /* ----------------------------------------------------------
+     16. PORTFOLIO PREVIEW DIALOG (Native <dialog> + Fallbacks)
+     ---------------------------------------------------------- */
+  const portfolioDialog = document.getElementById('portfolioDialog');
+  if (portfolioDialog) {
+    const dialogBadge = document.getElementById('dialogBadge');
+    const dialogTitle = document.getElementById('dialogTitle');
+    const dialogBody = document.getElementById('dialogBody');
+    const dialogTags = document.getElementById('dialogTags');
+    const dialogCloseBtn = document.getElementById('dialogCloseBtn');
+
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+      return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+    }
+
+    async function closeTopLayer(element) {
+      if (!supportsTopLayerExit()) {
+        element.setAttribute('data-closing', '');
+        const animations = element.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 1000)),
+          ]);
+        }
+        if (!element.hasAttribute('data-closing')) return;
+        element.removeAttribute('data-closing');
+      }
+      element.close();
+    }
+
+    // Light-dismiss fallback for browsers without closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      portfolioDialog.addEventListener('click', (event) => {
+        if (event.target !== portfolioDialog) return;
+        const rect = portfolioDialog.getBoundingClientRect();
+        const isContent = (
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width
+        );
+        if (!isContent) closeTopLayer(portfolioDialog);
+      });
+    }
+
+    portfolioDialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeTopLayer(portfolioDialog);
+    });
+
+    if (dialogCloseBtn) {
+      dialogCloseBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        closeTopLayer(portfolioDialog);
+      });
+    }
+
+    document.querySelectorAll('.portfolio-card').forEach((card) => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        const section = card.closest('section');
+        const sectionLabel = section?.querySelector('.portfolio-subhead, .section-label')?.textContent?.trim() || 'Portfolio';
+        const title = card.querySelector('h3')?.textContent?.trim() || 'Project Overview';
+        const body = card.querySelector('p')?.textContent?.trim() || '';
+        const tags = Array.from(card.querySelectorAll('.tag, .badge')).map((t) => t.textContent.trim());
+
+        if (dialogBadge) dialogBadge.textContent = sectionLabel;
+        if (dialogTitle) dialogTitle.textContent = title;
+        if (dialogBody) dialogBody.textContent = body;
+        if (dialogTags) {
+          dialogTags.innerHTML = tags.map((t) => `<span class="tag">${t}</span>`).join('');
+        }
+        portfolioDialog.showModal();
+      });
     });
   }
 });
