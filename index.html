@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <button type="button" class="totop" aria-label="Back to top"></button>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
@@ -34,18 +35,33 @@
 
   <main id="main">
     <section class="hero">
-      <h1><span class="name"><small>Dr.</small> <mark>Jayakumar</mark> <mark>Sadhasivam</mark></span></h1>
-      <p class="role">Associate Professor and Assistant Director, Career Development Centre, VIT</p>
-      <p class="hint">I work with these people. <strong>Pick yours.</strong></p>
-      <fieldset class="who">
+      <div class="poster">
+        <h1 class="poster-title" aria-label="Dr. Jayakumar Sadhasivam"><span aria-hidden="true">Jayakumar</span> <span aria-hidden="true">Sadhasivam</span></h1>
+      </div>
+      <img class="me" src="jayakumar.webp" width="800" height="879" alt="Jayakumar Sadhasivam" fetchpriority="high" />
+
+      <div class="choose">
+        <p class="hint">Who are you? <strong>Tap one.</strong></p>
+        <fieldset class="who">
         <legend class="sr">Choose who you are to see the matching work</legend>
         <label><input type="radio" name="who" value="students" checked /><span>students</span></label>
         <label><input type="radio" name="who" value="recruiters" /><span>recruiters</span></label>
         <label><input type="radio" name="who" value="researchers" /><span>researchers</span></label>
         <label><input type="radio" name="who" value="openweb" /><span>the open web</span></label>
+        <label><input type="radio" name="who" value="everything" /><span>everything</span></label>
       </fieldset>
-      <img class="me" src="jayakumar.webp" width="800" height="879" alt="Jayakumar Sadhasivam" fetchpriority="high" />
+      </div>
+
+      <div class="side">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><path id="ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none"/><text><textPath href="#ring" textLength="468">Teacher ✦ Researcher ✦ Mentor ✦ Open web ✦</textPath></text></svg>
+          <img src="logo/signature.svg" alt="" width="75" height="40" />
+        </div>
+        <p class="role">Associate Professor in SCOPE, VIT<br />Assistant Director in Career Development Centre (CDC), VIT</p>
+      </div>
     </section>
+
+    <div class="tape" aria-hidden="true"><div><p><span>AI in education</span><i>✦</i><span>Malware analysis</span><i>✦</i><span>Web programming</span><i>✦</i><span>Network security</span><i>✦</i><span>Career clarity</span><i>✦</i><span>Mozilla volunteer</span><i>✦</i><span>Open source</span><i>✦</i><span>Placement design</span><i>✦</i></p><p><span>AI in education</span><i>✦</i><span>Malware analysis</span><i>✦</i><span>Web programming</span><i>✦</i><span>Network security</span><i>✦</i><span>Career clarity</span><i>✦</i><span>Mozilla volunteer</span><i>✦</i><span>Open source</span><i>✦</i><span>Placement design</span><i>✦</i></p></div></div>
 
     <div class="sheet">
       <section class="lens" data-for="students">
@@ -340,32 +356,36 @@
 
       <section class="about" id="about">
         <h2>About me</h2>
-        <p class="lead">I am a teacher first. I help students build real things, and then help them turn that work into careers.</p>
-        <p class="intro">I am an Associate Professor (Grade 1) in the School of Computer Science and Engineering (SCOPE) at Vellore Institute of Technology, and Assistant Director of its Career Development Centre. I hold a Ph.D. in Information Technology from VIT.</p>
+        <p class="lead">Associate Professor in SCOPE, VIT<br />Assistant Director in Career Development Centre (CDC), VIT</p>
+
+        <p class="motto">Bridging academia and industry through technology and tools.</p>
 
         <div class="tracks">
           <div>
-            <h3>Careers and industry</h3>
-            <p>I oversee Regional Placement Officers, build industry–academia partnerships and corporate training across South India, and turn placement data into dashboards and automation that people can act on. I think of this role as being a <strong>Career Clarity Analyst</strong>: matching career frameworks to how companies really hire.</p>
+            <h3>Teaching and research</h3>
+            <p>I hold a Ph.D. in Information Technology from VIT. My expertise covers open-source programming, network security, storage technologies and machine learning. I use technology to make learning better, and build open-source software around what learners actually need.</p>
           </div>
           <div>
-            <h3>Teaching and security</h3>
-            <p>I teach web programming, network security, storage technologies, and machine learning, with a deep interest in malware analysis. My research looks at how technology can improve education, and at open-source software built around what learners need.</p>
+            <h3>Careers</h3>
+            <p>I design career outcomes for students through strategic industry partnerships, data-driven placement frameworks and scalable automation.</p>
+          </div>
+          <div>
+            <h3>Open source</h3>
+            <p>A long-time Mozilla volunteer, I have contributed to projects ranging from quality assurance to localization. I founded the Mozilla Firefox VIT Club to grow the next generation of open-source contributors.</p>
           </div>
         </div>
 
-        <h3>Along the way at VIT</h3>
-        <ul class="done">
-          <li>Coordinated industrial internship certifications for all VIT campuses</li>
-          <li>Coordinate the CISCO program</li>
-          <li>Organised graVITas, the techno-management fest, and Riviera, the cultural fest</li>
-          <li>Founded and led the Mozilla Firefox VIT Club</li>
-          <li>Faculty coordinator for Wipro TalentNext and external training</li>
-        </ul>
+        <div class="nerd">
+          <h3>Tools, tech and AI</h3>
+          <p>I love putting new tools to work in everyday life, and I enjoy talking about technology, tools and AI. I am a bit of a productivity nerd, always experimenting with ways to keep my days well planned and get more out of them.</p>
+        </div>
 
-        <h3>What people ask me about</h3>
-        <ul class="topics">
-          <li>AI in education</li><li>Career readiness</li><li>Academia–industry collaboration</li><li>Malware analysis</li><li>Placement system design</li><li>Institutional consulting</li><li>Corporate training</li><li>Personal branding</li><li>Notion productivity systems</li>
+        <h3>At VIT</h3>
+        <ul class="done">
+          <li>Industrial internship certification coordinator for all campuses</li>
+          <li>CISCO program coordinator</li>
+          <li>Organiser, graVITas and Riviera</li>
+          <li>Faculty coordinator, Wipro TalentNext and external training</li>
         </ul>
       </section>
       <nav class="again" aria-label="Switch audience">
@@ -374,6 +394,7 @@
         <button type="button" data-pick="recruiters">recruiters</button>
         <button type="button" data-pick="researchers">researchers</button>
         <button type="button" data-pick="openweb">the open web</button>
+        <button type="button" data-pick="everything">everything</button>
       </nav>
     </div>
 

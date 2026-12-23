@@ -1,3 +1,46 @@
+/* Back to top: appears once the visitor has scrolled. */
+(function () {
+  var button = document.querySelector('.totop');
+  if (!button) return;
+  function sync() { button.classList.toggle('show', scrollY > 300); }
+  addEventListener('scroll', sync, { passive: true });
+  button.addEventListener('click', function () {
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+  });
+  sync();
+})();
+
+/* Poster name: split into letters that jump away from the pointer. */
+(function () {
+  var letters = [];
+  document.querySelectorAll('.poster-title span').forEach(function (line, row) {
+    var text = line.textContent;
+    line.textContent = '';
+    Array.from(text).forEach(function (ch, i) {
+      var b = line.appendChild(document.createElement('b'));
+      b.textContent = ch;
+      b.style.setProperty('--i', row * 9 + i);
+      b.style.setProperty('--t', (i % 2 ? 11 : -11) + 'deg');
+      letters.push(b);
+    });
+  });
+  if (!letters.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var hero = document.querySelector('.hero');
+  hero.addEventListener('pointermove', function (e) {
+    letters.forEach(function (b) {
+      var line = b.parentNode.getBoundingClientRect();
+      var x = line.left + b.offsetLeft - b.parentNode.offsetLeft + b.offsetWidth / 2;
+      var d = Math.hypot(e.clientX - x, e.clientY - (line.top + line.height / 2));
+      b.style.setProperty('--p', Math.max(0, 1 - d / 200).toFixed(2));
+    });
+  });
+  hero.addEventListener('pointerleave', function () {
+    letters.forEach(function (b) { b.style.removeProperty('--p'); });
+  });
+})();
+
 /* Homepage audience switch: remembers the choice in the URL (?for=recruiters)
    and floods the page with the new colour from the word that was picked. */
 (function () {
@@ -19,7 +62,7 @@
   function openHash() {
     var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     var lens = target && target.closest('.lens');
-    if (lens) pick(lens.dataset.for);
+    if (lens && current() !== 'everything') pick(lens.dataset.for);
     if (target) target.scrollIntoView({ behavior: 'instant' });
   }
 
