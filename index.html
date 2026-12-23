@@ -2,612 +2,395 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jayakumar Sadhasivam &mdash; Academic Portfolio</title>
-  <meta name="description" content="Academic portfolio of Dr. Jayakumar Sadhasivam — Associate Professor, Assistant Director CDC, Open Source Contributor at VIT." />
-  <meta name="theme-color" content="#080c18" />
-  <link rel="icon" type="image/png" href="logo/transparent.png" />
+  <meta name="description" content="Associate Professor and Assistant Director, Career Development Centre at VIT. Researcher in cybersecurity, AI in education, and open-source ecosystems." />
+  <meta name="theme-color" content="#f5d478" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://iamjayakumars.github.io/" />
-  <meta property="og:title" content="Jayakumar Sadhasivam — Academic Portfolio" />
-  <meta property="og:description" content="Associate Professor, Assistant Director CDC &amp; Open Source Contributor at VIT. Researcher in cybersecurity, AI in education, and open-source ecosystems." />
-  <meta property="og:image" content="https://iamjayakumars.github.io/Profile-Photo.jpeg" />
+  <meta property="og:url" content="https://jayakumars.in/" />
+  <link rel="canonical" href="https://jayakumars.in/" />
+  <meta property="og:title" content="Jayakumar Sadhasivam &mdash; Academic Portfolio" />
+  <meta property="og:description" content="Associate Professor and Assistant Director, Career Development Centre at VIT. Researcher in cybersecurity, AI in education, and open-source ecosystems." />
+  <meta property="og:image" content="https://jayakumars.in/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Jayakumar Sadhasivam — Academic Portfolio" />
-  <meta name="twitter:description" content="Associate Professor, Assistant Director CDC &amp; Open Source Contributor at VIT. Researcher in cybersecurity, AI in education, and open-source ecosystems." />
-  <meta name="twitter:image" content="https://iamjayakumars.github.io/Profile-Photo.jpeg" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="preload" as="image" href="Profile-Photo.webp" type="image/webp" />
+  <link rel="preload" as="font" type="font/woff2" href="anek.woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="preloader-inner">
-      <img src="logo/transparent.png" alt="Jayakumar Sadhasivam" class="preloader-logo" />
-      <div class="preloader-name">Jayakumar<span>.</span></div>
-      <div class="preloader-track"><div class="preloader-bar"></div></div>
+  <header class="top">
+    <a href="index.html"><img src="logo/signature.svg" alt="Jayakumar Sadhasivam, home" width="75" height="40" /></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1><span class="name"><small>Dr.</small> <mark>Jayakumar</mark> <mark>Sadhasivam</mark></span></h1>
+      <p class="role">Associate Professor and Assistant Director, Career Development Centre, VIT</p>
+      <p class="hint">I work with these people. <strong>Pick yours.</strong></p>
+      <fieldset class="who">
+        <legend class="sr">Choose who you are to see the matching work</legend>
+        <label><input type="radio" name="who" value="students" checked /><span>students</span></label>
+        <label><input type="radio" name="who" value="recruiters" /><span>recruiters</span></label>
+        <label><input type="radio" name="who" value="researchers" /><span>researchers</span></label>
+        <label><input type="radio" name="who" value="openweb" /><span>the open web</span></label>
+      </fieldset>
+      <img class="me" src="jayakumar.webp" width="800" height="879" alt="Jayakumar Sadhasivam" fetchpriority="high" />
+    </section>
+
+    <div class="sheet">
+      <section class="lens" data-for="students">
+        <header>
+          <h2>I teach it by building it, then help you get hired for it.</h2>
+          <p>Comprehensive courses, hands-on labs, and career guidance for students at VIT.</p>
+        </header>
+
+        <h2 class="sub">What I teach</h2>
+        <ul class="tiles three">
+          <li><h3>Web Programming</h3><p>Comprehensive instruction in modern web development — from frontend technologies (HTML, CSS, JavaScript) to full-stack architectures, REST APIs, and real-world project-based learning.</p></li>
+          <li><h3>Network Security</h3><p>Teaching cryptographic protocols, firewall architectures, intrusion detection systems, and secure communication fundamentals with hands-on lab environments.</p></li>
+          <li><h3>Storage Technologies</h3><p>Instruction on storage architectures, SAN/NAS systems, data management strategies, cloud storage paradigms, and enterprise-grade backup and recovery solutions.</p></li>
+        </ul>
+
+        <div id="testimonials">
+          <h2 class="sub">What students say</h2>
+          <div class="sky">
+            <p>Notes from the classroom are flying around. Catch a plane and unfold it. The red one carries a long letter.</p>
+            <svg width="0" height="0" aria-hidden="true"><symbol id="plane" viewBox="0 0 100 70"><path class="w1" d="M3 30 97 4 40 43Z"/><path class="w2" d="M97 4 66 66 40 43Z"/><path class="w3" d="M40 43 43 64 54 55Z"/></symbol></svg>
+            <ul>
+            <li style="--x:-5%;--y:-4px;--r:-13deg;--d:1.7s"><button type="button" popovertarget="note0" aria-label="Open a note from Internet &amp; Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-4%;--y:-2px;--r:-1deg;--d:0.4s"><button type="button" popovertarget="note1" aria-label="Open a note from Information Security Management"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:5%;--y:-8px;--r:4deg;--d:0.9s"><button type="button" popovertarget="note2" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:5%;--y:10px;--r:-9deg;--d:0.3s"><button type="button" popovertarget="note3" aria-label="Open a note from Internet &amp; Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:6%;--y:9px;--r:-8deg;--d:1.1s"><button type="button" popovertarget="note4" aria-label="Open a note from Internet &amp; Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-4%;--y:6px;--r:8deg;--d:0.2s"><button type="button" popovertarget="note5" aria-label="Open a note from AWS Solutions Architect"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:6%;--y:-10px;--r:5deg;--d:0.6s"><button type="button" popovertarget="note6" aria-label="Open a note from AWS Solutions Architect"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:4%;--y:10px;--r:3deg;--d:1.3s"><button type="button" popovertarget="note7" aria-label="Open a note from Introduction to Bitcoin"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:0%;--y:3px;--r:4deg;--d:2.9s"><button type="button" popovertarget="note8" aria-label="Open the long letter from a student" class=long><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:3%;--y:0px;--r:-5deg;--d:0.7s"><button type="button" popovertarget="note9" aria-label="Open a note from Malware Analysis"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-3%;--y:11px;--r:10deg;--d:0.7s"><button type="button" popovertarget="note10" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-5%;--y:7px;--r:-5deg;--d:1.6s"><button type="button" popovertarget="note11" aria-label="Open a note from AWS Solutions Architect"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:4%;--y:-1px;--r:9deg;--d:1.4s"><button type="button" popovertarget="note12" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:0%;--y:8px;--r:-12deg;--d:0.3s"><button type="button" popovertarget="note13" aria-label="Open a note from Introduction to Bitcoin"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:4%;--y:2px;--r:-9deg;--d:2.4s"><button type="button" popovertarget="note14" aria-label="Open a note from Introduction to Bitcoin"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:1%;--y:-7px;--r:1deg;--d:1.3s"><button type="button" popovertarget="note15" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-6%;--y:10px;--r:-12deg;--d:2.4s"><button type="button" popovertarget="note16" aria-label="Open a note from Information Security Management"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:5%;--y:7px;--r:-4deg;--d:1.0s"><button type="button" popovertarget="note17" aria-label="Open a note from Introduction to Bitcoin"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:1%;--y:8px;--r:1deg;--d:1.8s"><button type="button" popovertarget="note18" aria-label="Open a note from Internet &amp; Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:3%;--y:-9px;--r:-12deg;--d:3.0s"><button type="button" popovertarget="note19" aria-label="Open a note from AWS Solutions Architect"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-1%;--y:4px;--r:8deg;--d:2.1s"><button type="button" popovertarget="note20" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-5%;--y:-10px;--r:9deg;--d:2.2s"><button type="button" popovertarget="note21" aria-label="Open a note from Introduction to Bitcoin"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:0%;--y:9px;--r:4deg;--d:2.1s"><button type="button" popovertarget="note22" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:3%;--y:-2px;--r:8deg;--d:1.2s"><button type="button" popovertarget="note23" aria-label="Open a note from Information Security Management"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:1%;--y:-11px;--r:0deg;--d:1.1s"><button type="button" popovertarget="note24" aria-label="Open a note from Malware Analysis"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-3%;--y:8px;--r:-11deg;--d:1.5s"><button type="button" popovertarget="note25" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-5%;--y:-5px;--r:10deg;--d:0.9s"><button type="button" popovertarget="note26" aria-label="Open a note from Malware Analysis"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-4%;--y:-4px;--r:-2deg;--d:1.2s"><button type="button" popovertarget="note27" aria-label="Open a note from Malware Analysis"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:4%;--y:-9px;--r:-9deg;--d:1.4s"><button type="button" popovertarget="note28" aria-label="Open a note from Web Programming"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:2%;--y:6px;--r:-6deg;--d:2.8s"><button type="button" popovertarget="note29" aria-label="Open a note from Information Security Management"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:-4%;--y:2px;--r:3deg;--d:0.8s"><button type="button" popovertarget="note30" aria-label="Open a note from AWS Solutions Architect"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            <li style="--x:2%;--y:0px;--r:7deg;--d:2.8s"><button type="button" popovertarget="note31" aria-label="Open a note from Information Security Management"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#plane"/></svg></button></li>
+            </ul>
+          </div>
+          <div class="note" popover id="note0">
+            <blockquote>Your teaching was really amazing — to be frank, better than other faculties — as you teach topics in depth.</blockquote>
+            <p><strong>Internet &amp; Web Programming</strong><br />CSE3002, FS 2022–23</p>
+            <div><button type="button" popovertarget="note1" data-next>Catch another</button><button type="button" popovertarget="note0" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note1">
+            <blockquote>A great faculty with sound knowledge and practical exposure in Information Security Management.</blockquote>
+            <p><strong>Information Security Management</strong><br />BCSE354E, WS 2023–24</p>
+            <div><button type="button" popovertarget="note2" data-next>Catch another</button><button type="button" popovertarget="note1" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note2">
+            <blockquote>I am not buttering, but Jayakumar Sadhasivam is the best faculty I have ever seen. Very supporting and knowledgeable.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note3" data-next>Catch another</button><button type="button" popovertarget="note2" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note3">
+            <blockquote>Everything in this course was fine; well taught and presented.</blockquote>
+            <p><strong>Internet &amp; Web Programming</strong><br />CSE3002, FS 2022–23</p>
+            <div><button type="button" popovertarget="note4" data-next>Catch another</button><button type="button" popovertarget="note3" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note4">
+            <blockquote>Very supportive and knowledgeable faculty; enjoyed the learning experience.</blockquote>
+            <p><strong>Internet &amp; Web Programming</strong><br />CSE3002, FS 2022–23</p>
+            <div><button type="button" popovertarget="note5" data-next>Catch another</button><button type="button" popovertarget="note4" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note5">
+            <blockquote>Your enthusiasm for the Apple environment and your organised habits are truly inspiring. The way you ask for detailed feedback to improve reflects a strong growth mindset.</blockquote>
+            <p><strong>AWS Solutions Architect</strong><br />BCSE355L, FS 2024–25</p>
+            <div><button type="button" popovertarget="note6" data-next>Catch another</button><button type="button" popovertarget="note5" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note6">
+            <blockquote>Overall very good experience; great support and guidance throughout the semester.</blockquote>
+            <p><strong>AWS Solutions Architect</strong><br />BCSE355L, FS 2024–25</p>
+            <div><button type="button" popovertarget="note7" data-next>Catch another</button><button type="button" popovertarget="note6" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note7">
+            <blockquote>The faculty explained concepts in a simple way with good real-time examples, making the course enjoyable.</blockquote>
+            <p><strong>Introduction to Bitcoin</strong><br />BCSE325L, WS 2024–25</p>
+            <div><button type="button" popovertarget="note8" data-next>Catch another</button><button type="button" popovertarget="note7" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note8">
+            <blockquote>I just wanted to sincerely thank you for being such an incredible mentor to me. Even though I never had the chance to be your student in a classroom, the guidance and support you’ve given me means so much. You’ve always been someone I could approach without hesitation and you’ve helped me navigate many important decisions with confidence. Thank you, sir. Your impact will always remain with me.</blockquote>
+            <p><strong>A student in Dr. Jayakumar’s proctor group</strong></p>
+            <div><button type="button" popovertarget="note9" data-next>Catch another</button><button type="button" popovertarget="note8" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note9">
+            <blockquote>One of the most interesting subjects in the curriculum; the faculty made the entire malware analysis journey engaging.</blockquote>
+            <p><strong>Malware Analysis</strong><br />BCSE321, FS 2024–25</p>
+            <div><button type="button" popovertarget="note10" data-next>Catch another</button><button type="button" popovertarget="note9" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note10">
+            <blockquote>Explains the classes clearly and covers everything from the start to make the whole semester easy.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note11" data-next>Catch another</button><button type="button" popovertarget="note10" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note11">
+            <blockquote>Really liked this subject; found the lab very interesting. Thank you.</blockquote>
+            <p><strong>AWS Solutions Architect</strong><br />BCSE355L, FS 2024–25</p>
+            <div><button type="button" popovertarget="note12" data-next>Catch another</button><button type="button" popovertarget="note11" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note12">
+            <blockquote>Teaching was good, clear, and simplified, which helped a lot in understanding web technologies.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note13" data-next>Catch another</button><button type="button" popovertarget="note12" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note13">
+            <blockquote>The course was extremely insightful and gave a very good introduction to blockchain and decentralisation.</blockquote>
+            <p><strong>Introduction to Bitcoin</strong><br />BCSE325L, WS 2024–25</p>
+            <div><button type="button" popovertarget="note14" data-next>Catch another</button><button type="button" popovertarget="note13" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note14">
+            <blockquote>Well-structured and to the point; very helpful for understanding Bitcoin fundamentals.</blockquote>
+            <p><strong>Introduction to Bitcoin</strong><br />BCSE325L, WS 2024–25</p>
+            <div><button type="button" popovertarget="note15" data-next>Catch another</button><button type="button" popovertarget="note14" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note15">
+            <blockquote>Your teaching was really amazing — to be frank, better than other faculties — as you teach topics in depth.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note16" data-next>Catch another</button><button type="button" popovertarget="note15" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note16">
+            <blockquote>Classes were very informative and helped in building strong fundamentals.</blockquote>
+            <p><strong>Information Security Management</strong><br />BCSE354E, WS 2023–24</p>
+            <div><button type="button" popovertarget="note17" data-next>Catch another</button><button type="button" popovertarget="note16" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note17">
+            <blockquote>Very informative sessions that built foundational knowledge clearly.</blockquote>
+            <p><strong>Introduction to Bitcoin</strong><br />BCSE325L, WS 2024–25</p>
+            <div><button type="button" popovertarget="note18" data-next>Catch another</button><button type="button" popovertarget="note17" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note18">
+            <blockquote>Explains the classes clearly and uploads all required materials on time, making the entire semester smooth.</blockquote>
+            <p><strong>Internet &amp; Web Programming</strong><br />CSE3002, FS 2022–23</p>
+            <div><button type="button" popovertarget="note19" data-next>Catch another</button><button type="button" popovertarget="note18" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note19">
+            <blockquote>Got placed due to these on-hand experiences — very helpful class sessions.</blockquote>
+            <p><strong>AWS Solutions Architect</strong><br />BCSE355L, FS 2024–25</p>
+            <div><button type="button" popovertarget="note20" data-next>Catch another</button><button type="button" popovertarget="note19" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note20">
+            <blockquote>Faculty explains topics very well with practical demonstrations that help students understand better.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note21" data-next>Catch another</button><button type="button" popovertarget="note20" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note21">
+            <blockquote>Great class experience; learned a lot about decentralised systems.</blockquote>
+            <p><strong>Introduction to Bitcoin</strong><br />BCSE325L, WS 2024–25</p>
+            <div><button type="button" popovertarget="note22" data-next>Catch another</button><button type="button" popovertarget="note21" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note22">
+            <blockquote>Sir is very passionate about teaching and wants each one of us to understand everything he teaches.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note23" data-next>Catch another</button><button type="button" popovertarget="note22" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note23">
+            <blockquote>Every theory and practical class was very productive and well delivered.</blockquote>
+            <p><strong>Information Security Management</strong><br />BCSE354E, WS 2023–24</p>
+            <div><button type="button" popovertarget="note24" data-next>Catch another</button><button type="button" popovertarget="note23" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note24">
+            <blockquote>Thank you for one of the best classes this semester. Very practical and interesting learning experience.</blockquote>
+            <p><strong>Malware Analysis</strong><br />BCSE321, FS 2024–25</p>
+            <div><button type="button" popovertarget="note25" data-next>Catch another</button><button type="button" popovertarget="note24" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note25">
+            <blockquote>Good teaching experience overall; everything was fine throughout the course.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note26" data-next>Catch another</button><button type="button" popovertarget="note25" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note26">
+            <blockquote>The classes and what we learnt were very valuable; helped in gaining practical skills.</blockquote>
+            <p><strong>Malware Analysis</strong><br />BCSE321, FS 2024–25</p>
+            <div><button type="button" popovertarget="note27" data-next>Catch another</button><button type="button" popovertarget="note26" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note27">
+            <blockquote>Dr. Jayakumar Sadhasivam has been one of the most supporting faculty — explains everything clearly and ensures we understand.</blockquote>
+            <p><strong>Malware Analysis</strong><br />BCSE321, FS 2024–25</p>
+            <div><button type="button" popovertarget="note28" data-next>Catch another</button><button type="button" popovertarget="note27" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note28">
+            <blockquote>Sir is flexible, considers student requests, and conducts classwork in an organised manner.</blockquote>
+            <p><strong>Web Programming</strong><br />BCSE203E, two semesters</p>
+            <div><button type="button" popovertarget="note29" data-next>Catch another</button><button type="button" popovertarget="note28" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note29">
+            <blockquote>The faculty was knowledgeable about the subject and made the content easy to understand.</blockquote>
+            <p><strong>Information Security Management</strong><br />BCSE354E, WS 2023–24</p>
+            <div><button type="button" popovertarget="note30" data-next>Catch another</button><button type="button" popovertarget="note29" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note30">
+            <blockquote>Thank you for one of the best classes this semester. It was a very practical-oriented class which made it fun and interesting.</blockquote>
+            <p><strong>AWS Solutions Architect</strong><br />BCSE355L, FS 2024–25</p>
+            <div><button type="button" popovertarget="note31" data-next>Catch another</button><button type="button" popovertarget="note30" popovertargetaction="hide">Close</button></div>
+          </div>
+          <div class="note" popover id="note31">
+            <blockquote>The faculty is very thorough with the topics and explains each part clearly.</blockquote>
+            <p><strong>Information Security Management</strong><br />BCSE354E, WS 2023–24</p>
+            <div><button type="button" popovertarget="note0" data-next>Catch another</button><button type="button" popovertarget="note31" popovertargetaction="hide">Close</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lens" data-for="recruiters">
+        <header>
+          <h2>Career-ready graduates, matched to how you actually hire.</h2>
+          <p>As Assistant Director of the Career Development Centre, I architect career outcomes through strategic industry partnerships, data-driven placement frameworks, and scalable automation models across South India.</p>
+          <p><a class="btn" href="mailto:iamjayakumars@gmail.com?subject=Partnership%20with%20VIT%20Career%20Development%20Centre">Discuss a partnership</a></p>
+        </header>
+        <h2 class="sub">Ways to work together</h2>
+        <ul class="tiles two">
+          <li><h3>Academia–Industry Collaboration</h3><p>Building bridges between institutional learning and real-world corporate expectations.</p></li>
+          <li><h3>Corporate Training Frameworks</h3><p>Designing and coordinating professional training programs with industry partners.</p></li>
+          <li><h3>Career Readiness Assessment</h3><p>Structured frameworks that align student preparation with evolving hiring patterns.</p></li>
+          <li><h3>Placement System Design</h3><p>Data-driven dashboards, automation models, and metrics for career development centers.</p></li>
+        </ul>
+        <h2 class="sub">What I run at VIT</h2>
+        <dl class="rows">
+          <div><dt>Certification Coordination</dt><dd>Industrial Internship Certification Coordinator managing courses and certifications every year for all VIT campuses.</dd></div>
+          <div><dt>Certification Body Partnerships</dt><dd>Collaborating with professional certification bodies and organizational vendors to deliver industry-relevant credentials.</dd></div>
+          <div><dt>Placement Dashboards &amp; Automation</dt><dd>Developing placement dashboards, automation models, and data-driven CDC metrics. Positioning as a "Career Clarity Analyst" — bridging structured career frameworks with real-world hiring patterns.</dd></div>
+          <div><dt>Industry-Academia Frameworks</dt><dd>Building corporate training partnerships and industry-academia collaboration frameworks across South India.</dd></div>
+          <div><dt>Event Organization</dt><dd>Organizer for graVITas (techno-management fest) and Riviera (cultural fest), coordinating large-scale institutional events.</dd></div>
+          <div><dt>CISCO Program Coordinator</dt><dd>Coordinating the CISCO networking academy program at VIT, enabling students to gain industry-standard certifications in networking, security, and infrastructure.</dd></div>
+          <div><dt>Corporate Training</dt><dd>Faculty coordinator for Wipro TalentNext and external training partnerships, bridging enterprise skilling programs with academic curricula across campuses.</dd></div>
+        </dl>
+        <h2 class="sub">Tools I build without code</h2>
+        <p class="aside">Building advanced workspace systems and productivity pipelines using no-code tools.</p>
+        <ul class="tiles three">
+          <li><h3>Notion Workspace Systems</h3><p>Designing advanced Notion-based productivity systems — from personal knowledge management to institutional project tracking with databases, automations, and custom views.</p></li>
+          <li><h3>Placement Dashboards</h3><p>Building data visualization dashboards for career development centers, enabling real-time tracking of placement metrics, recruiter engagement, and student readiness.</p></li>
+          <li><h3>Automation Models</h3><p>Creating automated workflows for certification management, student communications, and administrative operations — reducing manual effort and increasing throughput.</p></li>
+        </ul>
+      </section>
+
+      <section class="lens" data-for="researchers">
+        <header>
+          <h2>How malware behaves, and how people learn.</h2>
+          <p>Investigating the intersection of cybersecurity, artificial intelligence, and educational technology to create impact that extends beyond the classroom.</p>
+          <p><a class="btn" href="https://scholar.google.com/citations?user=aCCuo_IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Publications on Google Scholar</a></p>
+        </header>
+        <h2 class="sub">Research</h2>
+        <dl class="rows big">
+          <div><dt>Ph.D. in Information Technology</dt><dd>Doctoral research focused on advancing information technology paradigms with applications in security and education systems.</dd></div>
+          <div><dt>Malware Analysis &amp; Cybersecurity</dt><dd>Deep investigation into malware behavior patterns, threat classification, and developing defensive strategies against evolving cyber threats.</dd></div>
+          <div><dt>AI in Education Transformation</dt><dd>Exploring how artificial intelligence can reshape pedagogical approaches, personalize learning paths, and improve educational outcomes at scale.</dd></div>
+          <div><dt>Open Source Software for Education</dt><dd>Developing open-source tools that consider the unique needs of learners — making quality educational technology accessible and adaptable.</dd></div>
+        </dl>
+        <h2 class="sub">Open to collaborate on</h2>
+        <ul class="tiles two">
+          <li><h3>AI in Education</h3><p>Transforming learning experiences with intelligent systems and adaptive technologies.</p></li>
+          <li><h3>Cybersecurity &amp; Malware Analysis</h3><p>Network security, threat modeling, and deep analysis of malicious software behavior.</p></li>
+        </ul>
+      </section>
+
+      <section class="lens" data-for="openweb" id="opensource">
+        <header>
+          <h2>Six Mozilla projects, one long-standing volunteer.</h2>
+          <p>Championing the open web and nurturing community-driven development. Contributing to Mozilla and fostering open-source culture in educational institutions.</p>
+        </header>
+        <dl class="moz">
+          <div><dt>SUMO</dt><dd><strong>Support Mozilla.</strong> Helping users navigate Firefox and Mozilla products through community-driven support forums.</dd></div>
+          <div><dt>QA</dt><dd><strong>Quality Assurance.</strong> Testing pre-release builds, reporting bugs, and ensuring product stability before public releases.</dd></div>
+          <div><dt>l10n</dt><dd><strong>Localization.</strong> Translating and localizing Mozilla products to make the web accessible in more languages.</dd></div>
+          <div><dt>WebMaker</dt><dd><strong>Web Literacy.</strong> Teaching web literacy and helping people become creators — not just consumers — of the web.</dd></div>
+          <div><dt>Bugzilla</dt><dd><strong>Bug Tracking.</strong> Identifying, documenting, and triaging software bugs in the Mozilla bug tracking ecosystem.</dd></div>
+          <div><dt>OpenBadges</dt><dd><strong>Digital Credentials.</strong> Contributing to the open standard for recognizing and verifying learning achievements digitally.</dd></div>
+        </dl>
+        <div class="club">
+          <h2>Mozilla Firefox VIT Club</h2>
+          <div>
+            <p>Serving as <strong>Faculty Coordinator</strong> of the Mozilla Firefox VIT Club.</p>
+            <p>At the Mozilla Firefox Club, we empower members to explore the vast possibilities of the digital world. Join us to fuel your curiosity, drive innovation, and create a more open and inclusive internet. Together, we blaze new trails in technology and make a positive impact on the web.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <h2>About me</h2>
+        <p class="lead">I am a teacher first. I help students build real things, and then help them turn that work into careers.</p>
+        <p class="intro">I am an Associate Professor (Grade 1) in the School of Computer Science and Engineering (SCOPE) at Vellore Institute of Technology, and Assistant Director of its Career Development Centre. I hold a Ph.D. in Information Technology from VIT.</p>
+
+        <div class="tracks">
+          <div>
+            <h3>Careers and industry</h3>
+            <p>I oversee Regional Placement Officers, build industry–academia partnerships and corporate training across South India, and turn placement data into dashboards and automation that people can act on. I think of this role as being a <strong>Career Clarity Analyst</strong>: matching career frameworks to how companies really hire.</p>
+          </div>
+          <div>
+            <h3>Teaching and security</h3>
+            <p>I teach web programming, network security, storage technologies, and machine learning, with a deep interest in malware analysis. My research looks at how technology can improve education, and at open-source software built around what learners need.</p>
+          </div>
+        </div>
+
+        <h3>Along the way at VIT</h3>
+        <ul class="done">
+          <li>Coordinated industrial internship certifications for all VIT campuses</li>
+          <li>Coordinate the CISCO program</li>
+          <li>Organised graVITas, the techno-management fest, and Riviera, the cultural fest</li>
+          <li>Founded and led the Mozilla Firefox VIT Club</li>
+          <li>Faculty coordinator for Wipro TalentNext and external training</li>
+        </ul>
+
+        <h3>What people ask me about</h3>
+        <ul class="topics">
+          <li>AI in education</li><li>Career readiness</li><li>Academia–industry collaboration</li><li>Malware analysis</li><li>Placement system design</li><li>Institutional consulting</li><li>Corporate training</li><li>Personal branding</li><li>Notion productivity systems</li>
+        </ul>
+      </section>
+      <nav class="again" aria-label="Switch audience">
+        <h2>See the page for someone else</h2>
+        <button type="button" data-pick="students">students</button>
+        <button type="button" data-pick="recruiters">recruiters</button>
+        <button type="button" data-pick="researchers">researchers</button>
+        <button type="button" data-pick="openweb">the open web</button>
+      </nav>
     </div>
-  </div>
 
-  <!-- Scroll Progress -->
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- ===================== NAVIGATION ===================== -->
-  <nav class="nav" id="nav">
-    <div class="container">
-      <a href="#hero" class="nav-logo"><img src="logo/transparent.png" alt="Jayakumar Sadhasivam" class="nav-logo-img" width="36" height="36" />Jayakumar<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#portfolio-start">Portfolio</a></li>
-        <li><a href="#opensource">Open Source</a></li>
-        <li><a href="#articles">Articles</a></li>
-        <li><a href="#testimonials">Student Feedback</a></li>
-        <li><a href="#contact">Contact</a></li>
+    <section class="contact" id="contact">
+      <h2>Collaboration, consulting, or just a conversation?</h2>
+      <a class="mail" href="mailto:iamjayakumars@gmail.com">iamjayakumars<wbr />@gmail.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/iamjayakumars/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/iamjayakumars" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/JayakumarClassroom" target="_blank" rel="noopener">GitHub Classroom</a></li>
+        <li><a href="https://scholar.google.com/citations?user=aCCuo_IAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
       </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+    </section>
+  </main>
 
-  <!-- Mobile Nav Overlay -->
-  <div class="nav-mobile" id="navMobile">
-    <a href="#about" class="nav-mobile-link">About</a>
-    <a href="#expertise" class="nav-mobile-link">Expertise</a>
-    <a href="#portfolio-start" class="nav-mobile-link">Portfolio</a>
-    <a href="#opensource" class="nav-mobile-link">Open Source</a>
-    <a href="#articles" class="nav-mobile-link">Articles</a>
-    <a href="#testimonials" class="nav-mobile-link">Student Feedback</a>
-    <a href="#contact" class="nav-mobile-link">Contact</a>
-  </div>
+  <footer class="foot">&copy; 2026 Jayakumar Sadhasivam. Built for the open web.</footer>
 
-  <!-- ===================== HERO ===================== -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <div class="hero-grid"></div>
-    </div>
-
-    <div class="container">
-      <div class="hero-content">
-        <span class="hero-tag">Passionate Educator &amp; Researcher</span>
-        <h1 class="hero-name">
-          <span class="gradient-text">Jayakumar</span><br />Sadhasivam
-        </h1>
-        <div class="hero-titles" id="typedText"></div>
-        <p class="hero-desc">
-          Associate Professor &amp; Assistant Director at VIT, bridging the gap between academia and industry through cybersecurity research, open-source advocacy, and data-driven career frameworks.
-        </p>
-        <div class="hero-cta">
-          <a href="#portfolio-start" class="btn btn-primary">View Portfolio</a>
-          <a href="#contact" class="btn btn-outline">Get in Touch</a>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-photo-wrapper">
-          <picture>
-            <source srcset="Profile-Photo.webp" type="image/webp" />
-            <img src="Profile-Photo.jpeg" alt="Jayakumar Sadhasivam" class="hero-photo" width="340" height="340" fetchpriority="high" />
-          </picture>
-        </div>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-item reveal">
-          <div class="stat-number"><span class="counter" data-target="15">0</span><span class="suffix">+</span></div>
-          <div class="stat-label">Years in Academia</div>
-        </div>
-        <div class="stat-item reveal reveal-delay-1">
-          <div class="stat-number"><span class="counter" data-target="10000">0</span><span class="suffix">+</span></div>
-          <div class="stat-label">Students Impacted</div>
-        </div>
-        <div class="stat-item reveal reveal-delay-2">
-          <div class="stat-number"><span class="counter" data-target="35000">0</span><span class="suffix">+</span></div>
-          <div class="stat-label">Student Certifications Facilitated</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ABOUT ===================== -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">About Me</span>
-        <h2 class="section-title">Scholar. Builder. Connector.</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            <strong>Dr. Jayakumar Sadhasivam</strong> is an Associate Professor at the
-            <strong>Vellore Institute of Technology (VIT)</strong> in the School of Computer Science
-            and Engineering (SCOPE). He holds a Ph.D. in Information Technology from VIT.
-          </p>
-          <p>
-            With expertise spanning <strong>Open Source Programming, Network Security, Storage Technologies,
-            and Machine Learning</strong>, Jayakumar focuses on leveraging technology in education and
-            developing open-source software that addresses the unique needs of learners.
-          </p>
-          <p>
-            As a long-standing <strong>Mozilla volunteer</strong>, he has contributed across six major
-            projects — from quality assurance to localization — and founded the Mozilla Firefox VIT Club
-            to nurture the next generation of open-source contributors.
-          </p>
-        </div>
-
-        <div class="track-cards">
-          <div class="track-card track-career reveal reveal-delay-1">
-            <span class="track-tag">Track 1 — Career Strategy &amp; Operations</span>
-            <h3>Assistant Director, Career Development Centre</h3>
-            <p>
-              Architecting career outcomes for 10,000+ students through strategic industry partnerships,
-              data-driven placement frameworks, and scalable automation models across South India.
-              Transforms raw campus data into actionable intelligence for recruitment and career readiness.
-            </p>
-          </div>
-          <div class="track-card track-academia reveal reveal-delay-2">
-            <span class="track-tag">Track 2 — Academia &amp; Cybersecurity</span>
-            <h3>Associate Professor, SCOPE</h3>
-            <p>
-              Teaching web programming, network security, storage technologies, and machine learning.
-              Deep specialization in malware analysis and cybersecurity, with active research in AI-driven
-              education transformation.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ===================== EXPERTISE ===================== -->
-  <section class="expertise" id="expertise">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Areas of Expertise</span>
-        <h2 class="section-title">What I Bring to the Table</h2>
-        <p class="section-subtitle">
-          A unique intersection of academic depth, industry insight, and open-source philosophy.
-        </p>
-      </div>
-
-      <div class="expertise-grid">
-        <div class="expertise-item reveal">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg></span>
-          <h4>AI in Education</h4>
-          <p>Transforming learning experiences with intelligent systems and adaptive technologies.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-1">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h4>Cybersecurity &amp; Malware Analysis</h4>
-          <p>Network security, threat modeling, and deep analysis of malicious software behavior.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-2">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
-          <h4>Academia–Industry Collaboration</h4>
-          <p>Building bridges between institutional learning and real-world corporate expectations.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-3">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></span>
-          <h4>Placement System Design</h4>
-          <p>Data-driven dashboards, automation models, and metrics for career development centers.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-4">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-          <h4>Career Readiness Assessment</h4>
-          <p>Structured frameworks that align student preparation with evolving hiring patterns.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-5">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
-          <h4>Open Source Advocacy</h4>
-          <p>Contributing to Mozilla and fostering open-source culture in educational institutions.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-1">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></svg></span>
-          <h4>Corporate Training Frameworks</h4>
-          <p>Designing and coordinating professional training programs with industry partners.</p>
-        </div>
-        <div class="expertise-item reveal reveal-delay-2">
-          <span class="expertise-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg></span>
-          <h4>Notion-based Productivity</h4>
-          <p>Building advanced workspace systems and productivity pipelines using no-code tools.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO (wrapper contains sticky nav so it releases before Articles) ===================== -->
-  <div class="portfolio-wrapper">
-
-  <!-- ===================== PORTFOLIO NAV ===================== -->
-  <nav class="portfolio-nav" id="portfolio-start">
-    <div class="container">
-      <button class="portfolio-nav-btn active" data-target="port-admin">Administrative</button>
-      <button class="portfolio-nav-btn" data-target="port-teaching">Teaching</button>
-      <button class="portfolio-nav-btn" data-target="port-research">Research</button>
-      <button class="portfolio-nav-btn" data-target="port-volunteer">Volunteer</button>
-      <button class="portfolio-nav-btn" data-target="port-nocode">No-Code Tools</button>
-    </div>
-  </nav>
-
-  <!-- ===================== PORTFOLIO: ADMINISTRATIVE ===================== -->
-  <section class="portfolio-section" id="port-admin">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Portfolio &mdash; Administrative</span>
-        <h2 class="section-title">Leading at Scale</h2>
-        <p class="section-subtitle">
-          Driving career outcomes for thousands of students through strategic leadership,
-          data-driven operations, and robust industry partnerships.
-        </p>
-      </div>
-
-      <div class="portfolio-content info-cards">
-        <div class="info-card reveal">
-          <div class="info-card-icon teal"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div>
-          <span class="highlight-stat">35,000+</span>
-          <h3>Certification Coordination</h3>
-          <p>Industrial Internship Certification Coordinator managing 25,000–35,000+ courses and certifications annually for all VIT campuses.</p>
-        </div>
-        <div class="info-card reveal reveal-delay-2">
-          <div class="info-card-icon indigo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 11h4"/><path d="M10 16h4"/></svg></div>
-          <span class="highlight-stat">40+</span>
-          <h3>Certification Body Partnerships</h3>
-          <p>Collaborating with 40+ professional certification bodies and 20+ organizational vendors to deliver industry-relevant credentials.</p>
-        </div>
-        <div class="info-card reveal reveal-delay-3">
-          <div class="info-card-icon rose"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg></div>
-          <h3>Placement Dashboards &amp; Automation</h3>
-          <p>Developing placement dashboards, automation models, and data-driven CDC metrics. Positioning as a "Career Clarity Analyst" — bridging structured career frameworks with real-world hiring patterns.</p>
-        </div>
-        <div class="info-card reveal reveal-delay-4">
-          <div class="info-card-icon teal"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-          <h3>Industry-Academia Frameworks</h3>
-          <p>Building corporate training partnerships and industry-academia collaboration frameworks across South India.</p>
-        </div>
-        <div class="info-card reveal reveal-delay-5">
-          <div class="info-card-icon gold"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
-          <h3>Event Organization</h3>
-          <p>Organizer for graVITas (techno-management fest) and Riviera (cultural fest), coordinating large-scale institutional events.</p>
-        </div>
-        <div class="info-card reveal reveal-delay-1">
-          <div class="info-card-icon indigo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6.01 18H6"/><path d="M10.01 18H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></svg></div>
-          <h3>CISCO Program Coordinator</h3>
-          <p>Coordinating the CISCO networking academy program at VIT, enabling students to gain industry-standard certifications in networking, security, and infrastructure.</p>
-        </div>
-        <div class="info-card reveal reveal-delay-2">
-          <div class="info-card-icon rose"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></svg></div>
-          <h3>Corporate Training</h3>
-          <p>Faculty coordinator for Wipro TalentNext and external training partnerships, bridging enterprise skilling programs with academic curricula across campuses.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO: TEACHING ===================== -->
-  <section class="portfolio-section" id="port-teaching">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Portfolio &mdash; Teaching</span>
-        <h2 class="section-title">Shaping Future Technologists</h2>
-        <p class="section-subtitle">
-          Grounding students in core computer science principles while inspiring
-          exploration at the cutting edge of technology.
-        </p>
-      </div>
-
-      <div class="portfolio-content">
-        <div class="info-cards">
-          <div class="info-card reveal">
-            <div class="info-card-icon teal"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <h3>Web Programming</h3>
-            <p>Comprehensive instruction in modern web development — from frontend technologies (HTML, CSS, JavaScript) to full-stack architectures, REST APIs, and real-world project-based learning.</p>
-          </div>
-          <div class="info-card reveal reveal-delay-1">
-            <div class="info-card-icon indigo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <h3>Network Security</h3>
-            <p>Teaching cryptographic protocols, firewall architectures, intrusion detection systems, and secure communication fundamentals with hands-on lab environments.</p>
-          </div>
-          <div class="info-card reveal reveal-delay-2">
-            <div class="info-card-icon gold"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></div>
-            <h3>Storage Technologies</h3>
-            <p>Instruction on storage architectures, SAN/NAS systems, data management strategies, cloud storage paradigms, and enterprise-grade backup and recovery solutions.</p>
-          </div>
-        </div>
-
-        <div class="tag-list" style="margin-top: 2rem;">
-          <span class="tag reveal">VIT SCOPE</span>
-          <span class="tag reveal">Associate Professor</span>
-          <span class="tag tag-accent reveal">Ph.D. in IT</span>
-          <span class="tag reveal">Project-Based Learning</span>
-          <span class="tag reveal">Hands-On Labs</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO: RESEARCH ===================== -->
-  <section class="portfolio-section" id="port-research">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Portfolio &mdash; Research</span>
-        <h2 class="section-title">Exploring the Frontier</h2>
-        <p class="section-subtitle">
-          Investigating the intersection of cybersecurity, artificial intelligence, and educational
-          technology to create impact that extends beyond the classroom.
-        </p>
-      </div>
-
-      <div class="portfolio-content">
-        <div class="timeline">
-          <div class="timeline-item reveal">
-            <h4>Ph.D. in Information Technology</h4>
-            <div class="timeline-meta">Vellore Institute of Technology (VIT)</div>
-            <p>Doctoral research focused on advancing information technology paradigms with applications in security and education systems.</p>
-          </div>
-          <div class="timeline-item reveal reveal-delay-1">
-            <h4>Malware Analysis &amp; Cybersecurity</h4>
-            <div class="timeline-meta">Core Research Specialization</div>
-            <p>Deep investigation into malware behavior patterns, threat classification, and developing defensive strategies against evolving cyber threats.</p>
-          </div>
-          <div class="timeline-item reveal reveal-delay-2">
-            <h4>AI in Education Transformation</h4>
-            <div class="timeline-meta">Ongoing Research</div>
-            <p>Exploring how artificial intelligence can reshape pedagogical approaches, personalize learning paths, and improve educational outcomes at scale.</p>
-          </div>
-          <div class="timeline-item reveal reveal-delay-3">
-            <h4>Open Source Software for Education</h4>
-            <div class="timeline-meta">Applied Research</div>
-            <p>Developing open-source tools that consider the unique needs of learners — making quality educational technology accessible and adaptable.</p>
-          </div>
-        </div>
-
-        <div class="tag-list" style="margin-top: 2.5rem;">
-          <span class="tag tag-accent reveal">Malware Analysis</span>
-          <span class="tag tag-indigo reveal">AI in Education</span>
-          <span class="tag tag-gold reveal">Network Security</span>
-          <span class="tag reveal">Open Source Tools</span>
-          <span class="tag reveal">EdTech</span>
-          <span class="tag reveal">Threat Classification</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO: VOLUNTEER / OPEN SOURCE ===================== -->
-  <section class="portfolio-section" id="port-volunteer">
-    <div class="container">
-      <div class="reveal" id="opensource">
-        <span class="section-label">Portfolio &mdash; Volunteer &amp; Open Source</span>
-        <h2 class="section-title">Mozilla Contributor</h2>
-        <p class="section-subtitle">
-          Active contributor to the Mozilla ecosystem across six projects,
-          championing the open web and nurturing community-driven development.
-        </p>
-      </div>
-
-      <div class="portfolio-content mozilla-grid">
-        <div class="mozilla-card reveal">
-          <div class="mozilla-card-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
-          <h4>SUMO</h4>
-          <div class="full-name">Support Mozilla</div>
-          <p>Helping users navigate Firefox and Mozilla products through community-driven support forums.</p>
-        </div>
-        <div class="mozilla-card reveal reveal-delay-1">
-          <div class="mozilla-card-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
-          <h4>QA</h4>
-          <div class="full-name">Quality Assurance</div>
-          <p>Testing pre-release builds, reporting bugs, and ensuring product stability before public releases.</p>
-        </div>
-        <div class="mozilla-card reveal reveal-delay-2">
-          <div class="mozilla-card-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
-          <h4>l10n</h4>
-          <div class="full-name">Localization</div>
-          <p>Translating and localizing Mozilla products to make the web accessible in more languages.</p>
-        </div>
-        <div class="mozilla-card reveal reveal-delay-3">
-          <div class="mozilla-card-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></div>
-          <h4>WebMaker</h4>
-          <div class="full-name">Web Literacy</div>
-          <p>Teaching web literacy and helping people become creators — not just consumers — of the web.</p>
-        </div>
-        <div class="mozilla-card reveal reveal-delay-4">
-          <div class="mozilla-card-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></div>
-          <h4>Bugzilla</h4>
-          <div class="full-name">Bug Tracking</div>
-          <p>Identifying, documenting, and triaging software bugs in the Mozilla bug tracking ecosystem.</p>
-        </div>
-        <div class="mozilla-card reveal reveal-delay-5">
-          <div class="mozilla-card-icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
-          <h4>OpenBadges</h4>
-          <div class="full-name">Digital Credentials</div>
-          <p>Contributing to the open standard for recognizing and verifying learning achievements digitally.</p>
-        </div>
-      </div>
-
-      <div style="margin-top: 3rem;">
-        <div class="info-card reveal">
-          <div class="info-card-icon teal"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
-          <h3>Mozilla Firefox VIT Club</h3>
-          <p>Serving as <strong>Faculty Coordinator</strong> of the Mozilla Firefox VIT Club.</p>
-          <p>At the Mozilla Firefox Club, we empower members to explore the vast possibilities of the digital world. Join us to fuel your curiosity, drive innovation, and create a more open and inclusive internet. Together, we blaze new trails in technology and make a positive impact on the web.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PORTFOLIO: NO-CODE TOOLS ===================== -->
-  <section class="portfolio-section" id="port-nocode">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Portfolio &mdash; No-Code Tools</span>
-        <h2 class="section-title">Building Without Boundaries</h2>
-        <p class="section-subtitle">
-          Leveraging no-code platforms to build productivity systems, automate workflows,
-          and create solutions that scale without traditional development overhead.
-        </p>
-      </div>
-
-      <div class="portfolio-content nocode-grid">
-        <div class="nocode-card reveal">
-          <h4><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M2 6h20"/><path d="M6 4v4"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>Notion Workspace Systems</h4>
-          <p>Designing advanced Notion-based productivity systems — from personal knowledge management to institutional project tracking with databases, automations, and custom views.</p>
-        </div>
-        <div class="nocode-card reveal reveal-delay-1">
-          <h4><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg>Placement Dashboards</h4>
-          <p>Building data visualization dashboards for career development centers, enabling real-time tracking of placement metrics, recruiter engagement, and student readiness.</p>
-        </div>
-        <div class="nocode-card reveal reveal-delay-2">
-          <h4><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Automation Models</h4>
-          <p>Creating automated workflows for certification management, student communications, and administrative operations — reducing manual effort and increasing throughput.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  </div><!-- /.portfolio-wrapper -->
-
-  <div class="section-divider"></div>
-
-  <!-- ===================== LINKEDIN ARTICLES ===================== -->
-  <section class="articles" id="articles">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Latest Insights</span>
-        <h2 class="section-title">Articles &amp; Thought Leadership</h2>
-        <p class="section-subtitle">
-          Perspectives on education, cybersecurity, open source, and career development.
-        </p>
-      </div>
-
-      <div class="articles-grid" id="articlesGrid">
-        <!-- Articles loaded dynamically from articles-data.js -->
-      </div>
-
-      <div class="articles-empty" id="articlesEmpty" style="display: none;">
-        <p>Articles are being loaded&hellip;</p>
-      </div>
-
-      <div class="articles-cta reveal" style="margin-top: 2.5rem; text-align: center;">
-        <a href="articles/index.html" class="btn btn-primary" style="margin-right: 0.75rem;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right:0.3rem;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
-          View All Articles
-        </a>
-        <a href="#" id="linkedinProfileLink" class="btn btn-outline" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right:0.3rem;"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          View All on LinkedIn
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== STUDENT TESTIMONIALS ===================== -->
-  <section class="testimonials" id="testimonials">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Student Feedback</span>
-        <h2 class="section-title">What Students Say</h2>
-      </div>
-
-      <div class="testimonial-controls">
-        <button class="testimonial-arrow" id="testimonialUp" aria-label="Scroll up">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-        </button>
-        <div class="testimonial-ticker-wrap reveal reveal-delay-1">
-          <div class="testimonial-ticker" id="testimonialTicker">
-            <!-- Cards injected by JS in random order -->
-          </div>
-        </div>
-        <button class="testimonial-arrow" id="testimonialDown" aria-label="Scroll down">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ===================== CONTACT ===================== -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Get in Touch</span>
-        <h2 class="section-title">Let&rsquo;s Connect</h2>
-        <p class="contact-desc">
-          Interested in collaboration, consulting, or just a conversation about
-          education, cybersecurity, or open source? Reach out.
-        </p>
-      </div>
-
-      <div class="contact-links reveal reveal-delay-1">
-        <a href="mailto:iamjayakumars@gmail.com" class="contact-link">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          Email
-        </a>
-        <a href="https://www.linkedin.com/in/iamjayakumars/" class="contact-link" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://github.com/iamjayakumars" class="contact-link" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
-          GitHub
-        </a>
-        <a href="https://github.com/JayakumarClassroom" class="contact-link" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-          GitHub Classroom
-        </a>
-        <a href="https://scholar.google.com/citations?user=aCCuo_IAAAAJ&hl=en" class="contact-link" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M5.242 13.769L.5 9.5 12 2l11.5 7.5-4.742 4.269M12 22l-6.758-5.231L12 14.042l6.758 2.727L12 22zM12 6.5l-5 3.25L12 13l5-3.25L12 6.5z"/></svg>
-          Google Scholar
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Jayakumar Sadhasivam &middot; Built with <span class="heart">&hearts;</span> for the open web</p>
-    </div>
-  </footer>
-
-  <!-- Portfolio Preview Dialog -->
-  <dialog id="portfolioDialog" class="modern-dialog" closedby="any" aria-labelledby="dialogTitle">
-    <div class="modern-dialog-inner">
-      <div class="modern-dialog-header">
-        <span class="modern-dialog-badge" id="dialogBadge">Portfolio</span>
-        <form method="dialog">
-          <button type="submit" class="modern-dialog-close" id="dialogCloseBtn" aria-label="Close preview">&times;</button>
-        </form>
-      </div>
-      <h3 id="dialogTitle" class="modern-dialog-title"></h3>
-      <p id="dialogBody" class="modern-dialog-body"></p>
-      <div id="dialogTags" class="modern-dialog-tags"></div>
-    </div>
-  </dialog>
-
-  <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-  </button>
-
-  <script src="articles-data.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
